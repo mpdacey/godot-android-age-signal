@@ -6,11 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// TODO: Update value to your plugin's name.
-val pluginName = "GodotAndroidPluginTemplate"
-
-// TODO: Update value to match your plugin's package name.
-val pluginPackageName = "org.godotengine.plugin.android.template"
+val pluginName = "GodotAndroidAgeSignal"
+val pluginPackageName = "com.mpdacey.android.agesignal"
 
 android {
     namespace = pluginPackageName
@@ -41,8 +38,8 @@ android {
 }
 
 dependencies {
-    implementation("org.godotengine:godot:4.5.1.stable")
-    // TODO: Additional dependencies should be added to export_plugin.gd as well.
+    implementation("org.godotengine:godot:4.7.2.stable")
+    implementation("com.google.android.play:age-signals:0.0.6")
 }
 
 // BUILD TASKS DEFINITION

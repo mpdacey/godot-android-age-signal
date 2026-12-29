@@ -17,8 +17,7 @@ func _exit_tree():
 
 
 class AndroidExportPlugin extends EditorExportPlugin:
-	# TODO: Update to your plugin's name.
-	var _plugin_name = "GodotAndroidPluginTemplate"
+	var _plugin_name = "GodotAndroidAgeSignal"
 
 	func _supports_platform(platform):
 		if platform is EditorExportPlatformAndroid:
@@ -32,11 +31,18 @@ class AndroidExportPlugin extends EditorExportPlugin:
 			return PackedStringArray([_plugin_name + "/bin/release/" + _plugin_name + "-release.aar"])
 
 	func _get_android_dependencies(platform, debug):
-		# TODO: Add remote dependices here.
 		if debug:
-			return PackedStringArray([])
+			return PackedStringArray(
+			    [
+			        "com.google.android.play:age-signals:0.0.6"
+			    ]
+			)
 		else:
-			return PackedStringArray([])
+			return PackedStringArray(
+                [
+                    "com.google.android.play:age-signals:0.0.6"
+                ]
+            )
 
 	func _get_name():
 		return _plugin_name
