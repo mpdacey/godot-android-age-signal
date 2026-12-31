@@ -194,7 +194,7 @@ class GodotAndroidPlugin(godot: Godot): GodotPlugin(godot) {
             return
         }
 
-        if (accessResult?.ageSignalsStatus() == AgeSignalsStatus.SHARED) {
+        if (accessResult.ageSignalsStatus() == AgeSignalsStatus.SHARED) {
             manager.checkAgeSignals(AgeSignalsRequest.builder().build())
                 .addOnSuccessListener{ result ->
                     handleAgeSignalsResult(result)
@@ -219,8 +219,8 @@ class GodotAndroidPlugin(godot: Godot): GodotPlugin(godot) {
         emitSignal(
             AgeSignals.ageRequestResponded.name,
             "SHARED",
-            result?.ageLower() ?: -1,
-            result?.ageUpper() ?: 1
+            result.ageLower() ?: -1,
+            result.ageUpper() ?: 1
         )
     }
 

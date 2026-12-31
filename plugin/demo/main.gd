@@ -1,15 +1,7 @@
 extends Node2D
 
-var _plugin_name = "GodotAndroidAgeSignal"
-var _android_plugin
-
-func _ready():
-	if Engine.has_singleton(_plugin_name):
-		_android_plugin = Engine.get_singleton(_plugin_name)
-	else:
-		printerr("Couldn't find plugin " + _plugin_name)
-
 func _on_Button_pressed():
-	if _android_plugin:
-		# TODO: Update to match your plugin's API
-		_android_plugin.helloWorld()
+	GodotAndroidAgeSignal.request_test_age_signals(_on_age_request_responded)
+
+func _on_age_request_responded(status: String, lower_bound: int, upper_bound: int):
+    print(str("Code: ", status, " | Lower Age Bound: ", lower_bound, " | Upper Age Bound: ", upper_bound))
