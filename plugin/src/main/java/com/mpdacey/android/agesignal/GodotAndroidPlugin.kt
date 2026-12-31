@@ -44,6 +44,11 @@ class GodotAndroidPlugin(godot: Godot): GodotPlugin(godot) {
         when (case) {
             // Check applicable age features (mandatory sharing)
             0 -> {
+                emitSignal(
+                    AgeSignals.printInfo,
+                    "Expects error message: In handleSignal - requestAgeSignalsAccess failed"
+                )
+
                 val fakeFeaturesResult = ApplicableAgeFeaturesResult.builder()
                     .setFeatures(setOf(ApplicableAgeFeature.MANDATORY_SHARING)) // or emptySet()
                     .build()
@@ -57,6 +62,11 @@ class GodotAndroidPlugin(godot: Godot): GodotPlugin(godot) {
             }
             // Request access (user shared age)
             1 -> {
+                emitSignal(
+                    AgeSignals.printInfo,
+                    "Expects error message: In handleAgeAccessResult - checkAgeSignals failed"
+                )
+
                 val fakeAccessResult = AgeSignalsAccessResult.builder()
                     .setAgeSignalsStatus(AgeSignalsStatus.SHARED) // or NOT_SHARED
                     .build()
@@ -184,6 +194,10 @@ class GodotAndroidPlugin(godot: Godot): GodotPlugin(godot) {
                 handleAgeAccessResult(manager, accessResult)
             }
             .addOnFailureListener {
+                emitSignal(
+                    AgeSignals.printInfo,
+                    "In handleSignal - requestAgeSignalsAccess failed"
+                )
                 emitFailedSignal()
             }
     }
@@ -200,6 +214,10 @@ class GodotAndroidPlugin(godot: Godot): GodotPlugin(godot) {
                     handleAgeSignalsResult(result)
                 }
                 .addOnFailureListener {
+                    emitSignal(
+                        AgeSignals.printInfo,
+                        "In handleAgeAccessResult - checkAgeSignals failed"
+                    )
                     emitFailedSignal()
                 }
         } else {
@@ -211,16 +229,11 @@ class GodotAndroidPlugin(godot: Godot): GodotPlugin(godot) {
     }
 
     fun handleAgeSignalsResult(result: AgeSignalsResult?){
-        if (result == null){
-            emitFailedSignal()
-            return
-        }
-
         emitSignal(
             AgeSignals.ageRequestResponded.name,
             "SHARED",
-            result.ageLower() ?: -1,
-            result.ageUpper() ?: 1
+            result?.ageLower() ?: -1,
+            result?.ageUpper() ?: 1
         )
     }
 
