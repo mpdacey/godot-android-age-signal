@@ -2,7 +2,7 @@
 extends EditorPlugin
 
 const PLUGIN_AUTOLOAD := &"GodotAndroidAgeSignal"
-const PLUGIN_AUTOLOAD_PATH := "res://addons/GodotAndroidAgeSignal/scripts/godot_android_age_signal.gd"
+const PLUGIN_AUTOLOAD_PATH := "res://addons/GodotAndroidAgeSignal/scripts/autoloads/godot_android_age_signal.gd"
 
 # A class member to hold the editor export plugin during its lifecycle.
 var export_plugin : AndroidExportPlugin
