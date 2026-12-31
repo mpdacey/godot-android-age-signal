@@ -11,8 +11,8 @@ func _init() -> void:
 		printerr("Couldn't find GodotAndroidAgeSignal singleton")
 		return
 
-    if not OS.get_name() == "Android":
-        return
+	if not OS.get_name() == "Android":
+		return
 
 	_age_signal_plugin_singleton = Engine.get_singleton("GodotAndroidAgeSignal")
 
